@@ -1,0 +1,22 @@
+# UDP relay for a Palworld dedicated server.
+#
+# Install:
+#   sudo cp gost-palworld.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now gost-palworld
+#
+# Replace <ORIGIN_IP> with the address of the game server being fronted.
+
+[Unit]
+Description=gost UDP relay: Palworld
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/gost -L=udp://:8211/<ORIGIN_IP>:8211?ttl=300s
+Restart=always
+RestartSec=3
+User=nobody
+
+[Install]
+WantedBy=multi-user.target
